@@ -1,0 +1,7 @@
+{
+  "typeCheckingMode": "off",
+  "extraPaths": ["backend"],
+  "include": ["backend/app", "backend/scripts"],
+  "exclude": ["**/node_modules", "**/__pycache__", "**/.next", "frontend"],
+  "reportMissingModuleSource": false
+}

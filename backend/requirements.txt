@@ -1,0 +1,31 @@
+# ===== AI Crime Intelligence System — Backend Dependencies =====
+fastapi>=0.110
+uvicorn[standard]>=0.29
+python-multipart>=0.0.9
+pydantic>=2.6
+pydantic-settings>=2.2
+
+# Data / ML
+pandas>=2.2
+numpy>=1.26
+scikit-learn>=1.4
+xgboost>=2.0
+prophet>=1.1
+torch>=2.0  # LSTM deep-learning forecasting engine (CPU build is fine)
+joblib>=1.3
+openpyxl>=3.1
+
+# Database
+sqlalchemy>=2.0
+psycopg[binary]>=3.1  # PostgreSQL driver for production (postgresql+psycopg://)
+
+# Reports
+reportlab>=4.0
+
+# Auth
+python-jose[cryptography]>=3.3
+passlib>=1.7
+
+# Tests (dev)
+pytest>=8.0
+httpx>=0.27

@@ -1,0 +1,36 @@
+# ---- Python ----
+__pycache__/
+*.py[cod]
+venv/
+.venv/
+env/
+*.egg-info/
+.pytest_cache/
+
+# ---- Backend runtime artifacts ----
+backend/crime_intel.db
+backend/uploads/
+backend/models_store/
+backend/.env
+
+# ---- Node / Next.js ----
+node_modules/
+.next/
+out/
+frontend/.env.local
+npm-debug.log*
+yarn-error.log*
+
+# ---- Editor / OS ----
+.idea/
+.DS_Store
+Thumbs.db
+
+# ---- Misc ----
+*.log
+
+# ---- Secrets / scratch files (NEVER commit) ----
+datafile.txt
+*.secret
+secrets.txt
+*credentials*

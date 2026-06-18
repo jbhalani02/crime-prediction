@@ -1,0 +1,7 @@
+{
+  "python.defaultInterpreterPath": "C:\\Users\\anand\\AppData\\Local\\Programs\\Python\\Python314\\python.exe",
+  "python.analysis.typeCheckingMode": "off",
+  "python.analysis.extraPaths": ["./backend"],
+  "python.autoComplete.extraPaths": ["./backend"],
+  "python.terminal.activateEnvironment": false
+}
