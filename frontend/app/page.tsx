@@ -8,17 +8,12 @@ import { toast } from "sonner";
 import { authApi, apiError } from "@/lib/api";
 import { useAppStore } from "@/lib/store";
 
-const DEMO = [
-  { role: "Administrator", username: "admin", password: "admin123" },
-  { role: "Analyst", username: "analyst", password: "analyst123" },
-];
-
 export default function LoginPage() {
   const router = useRouter();
   const { setAuth, token, hydrated } = useAppStore();
   const [mode, setMode] = useState<"signin" | "signup">("signin");
-  const [username, setUsername] = useState("admin");
-  const [password, setPassword] = useState("admin123");
+  const [username, setUsername] = useState("");
+  const [password, setPassword] = useState("");
   const [fullName, setFullName] = useState("");
   const [loading, setLoading] = useState(false);
 
@@ -28,15 +23,9 @@ export default function LoginPage() {
 
   function switchMode(next: "signin" | "signup") {
     setMode(next);
-    // Clear the demo defaults when moving to sign-up so the user starts fresh.
-    if (next === "signup") {
-      setUsername("");
-      setPassword("");
-      setFullName("");
-    } else {
-      setUsername("admin");
-      setPassword("admin123");
-    }
+    setUsername("");
+    setPassword("");
+    setFullName("");
   }
 
   async function handleSubmit(e: React.FormEvent) {
@@ -215,27 +204,6 @@ export default function LoginPage() {
               {mode === "signup" ? "Sign in" : "Sign up"}
             </button>
           </p>
-
-          <div className={`mt-6 rounded-lg border border-border bg-surface/50 p-4 ${mode === "signup" ? "hidden" : ""}`}>
-            <p className="mb-3 text-xs font-medium text-muted">DEMO CREDENTIALS</p>
-            <div className="space-y-2">
-              {DEMO.map((d) => (
-                <button
-                  key={d.username}
-                  onClick={() => {
-                    setUsername(d.username);
-                    setPassword(d.password);
-                  }}
-                  className="flex w-full items-center justify-between rounded-md border border-border bg-surface-2 px-3 py-2 text-left text-xs transition-colors hover:border-primary/50"
-                >
-                  <span className="font-medium">{d.role}</span>
-                  <span className="font-mono text-muted">
-                    {d.username} / {d.password}
-                  </span>
-                </button>
-              ))}
-            </div>
-          </div>
         </motion.div>
       </div>
     </div>
