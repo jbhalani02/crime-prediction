@@ -24,10 +24,13 @@ app = FastAPI(
                 "forecasting and law-enforcement decision support.",
 )
 
+# Auth uses a Bearer token (no cookies), so we allow any origin and disable
+# credentialed CORS. This lets the deployed frontend call the API directly,
+# avoiding the request-size limit of proxying large uploads through Vercel.
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=settings.CORS_ORIGINS,
-    allow_credentials=True,
+    allow_origins=["*"],
+    allow_credentials=False,
     allow_methods=["*"],
     allow_headers=["*"],
 )

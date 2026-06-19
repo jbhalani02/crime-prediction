@@ -3,8 +3,15 @@
 import axios, { AxiosError } from "axios";
 import { useAppStore } from "@/lib/store";
 
+// Call the backend directly (not through the Vercel proxy) so large dataset
+// uploads aren't blocked by Vercel's request-size limit. Local dev can override
+// via NEXT_PUBLIC_API_URL in .env.local.
+const API_BASE =
+  process.env.NEXT_PUBLIC_API_URL ||
+  "https://janvidulari-crime-intel-backend.hf.space";
+
 // Axios client; token injected from localStorage on each request.
-const api = axios.create({ baseURL: "" });
+const api = axios.create({ baseURL: API_BASE });
 
 api.interceptors.request.use((config) => {
   if (typeof window !== "undefined") {
