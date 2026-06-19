@@ -8,7 +8,12 @@ const nextConfig = {
   // Proxy API calls to the FastAPI backend during development so the frontend
   // can use same-origin relative paths (no CORS surprises).
   async rewrites() {
-    const backend = process.env.NEXT_PUBLIC_API_URL || "http://127.0.0.1:8000";
+    // Proxy /api/* to the backend. Uses NEXT_PUBLIC_API_URL when set (local dev
+    // sets it to localhost via .env.local); otherwise defaults to the deployed
+    // Hugging Face backend so production works without extra configuration.
+    const backend =
+      process.env.NEXT_PUBLIC_API_URL ||
+      "https://janvidulari-crime-intel-backend.hf.space";
     return [{ source: "/api/:path*", destination: `${backend}/api/:path*` }];
   },
 };
