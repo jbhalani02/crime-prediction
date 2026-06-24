@@ -72,7 +72,7 @@ export default function LoginPage() {
         >
           <h1 className="text-4xl font-bold leading-tight">
             Predictive policing,
-            <span className="text-primary"> powered by AI.</span>
+            <span className="text-primary"> built for safer cities.</span>
           </h1>
           <p className="mt-4 text-muted">
             Analyze any crime dataset, detect emerging hotspots, forecast future
