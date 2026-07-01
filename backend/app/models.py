@@ -3,7 +3,7 @@ from __future__ import annotations
 
 import datetime as dt
 
-from sqlalchemy import Column, DateTime, Float, Integer, String, Text
+from sqlalchemy import Column, DateTime, Float, Integer, LargeBinary, String, Text
 
 from app.database import Base
 
@@ -34,6 +34,23 @@ class DatasetRecord(Base):
     quality_score = Column(Float, default=0.0)
     field_mapping = Column(Text, default="{}")  # JSON string
     uploaded_by = Column(String(64), default="system")
+    created_at = Column(DateTime, default=_utcnow)
+
+
+class DatasetBlob(Base):
+    """Persistent copy of a cleaned dataset's dataframe.
+
+    The dataframe is stored as pickle bytes here so datasets survive a server
+    restart even when the local upload cache (ephemeral on hosts like Hugging
+    Face Spaces) has been wiped. Kept in a separate table from DatasetRecord so
+    listing datasets never has to load these large blobs.
+    """
+
+    __tablename__ = "dataset_blobs"
+
+    id = Column(String(64), primary_key=True, index=True)  # == DatasetRecord.id
+    data = Column(LargeBinary, nullable=False)             # pickled DataFrame
+    meta = Column(Text, default="{}")                      # JSON metadata
     created_at = Column(DateTime, default=_utcnow)
 
 

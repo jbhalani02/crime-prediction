@@ -46,7 +46,7 @@ Do the steps **in this order** — the backend needs the database, and the front
    - `JWT_SECRET` = any long random string (add as a **secret**).
 5. The Space builds automatically (first build takes ~5–10 min — it compiles the ML libraries). When it shows **Running**, your API is live at:
    ```
-   https://<your-username>-crime-intel-backend.hf.space
+   https://janvidulari/crime-intel-backend.hf.space
    ```
 6. Verify it works: open `https://<...>.hf.space/docs` in a browser — you should see the FastAPI docs page.
 
@@ -78,7 +78,7 @@ The frontend proxies `/api/*` to the backend automatically (set in `next.config.
 
 ## Notes & limits (free tier)
 
-- **Uploaded datasets are stored on the backend's disk**, which is **wiped when the Space restarts/sleeps**. Users may need to re-upload after a restart. (Accounts and dataset *records* live in Neon and persist; the raw data files do not.) To make data files permanent later, store them in Supabase Storage or in the database.
+- **Uploaded datasets are now persisted in the Neon database**, so they survive Space restarts/sleeps and can be re-opened from history at any time. The backend's local disk is still used as a fast cache (and is wiped on restart), but the raw data is transparently reloaded from Neon on first access, so nothing is lost. This requires `DATABASE_URL` to point at Neon (not the fallback SQLite, which is itself ephemeral on HF).
 - The Hugging Face Space **sleeps after inactivity** and takes ~30 s to wake on the next request — normal for free hosting.
 - Always set a real `JWT_SECRET` in production.
 
